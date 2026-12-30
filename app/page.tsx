@@ -1,69 +1,99 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
+import Image from "next/image";
+import logo from "@/public/logo.png";
+import { useState } from "react";
+import { enquire } from "./actions";
+
+const views = ["Walnut and graphite villa at dusk","Warm wood façade among palms","Charcoal cladding against white walls"];
+const links = ["Home","About Us","Products","Gallery","FAQs"];
+
+function Arrow({angle=0}) {
+  return <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" style={{transform:"rotate("+angle+"deg)"}} fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg>;
 }
+
+function Brand(){
+  return <a className="brand" href="#home"><Image src={logo} width={240} height={80} alt="Vellora home"/></a>;
+}
+
+export default function Home(){
+  const [slide,show]=useState(0);
+  const [open,menu]=useState(false);
+  const [finish,choose]=useState(0);
+  const [message,setMessage]=useState("");
+  const [busy,setBusy]=useState(false);
+  return <main>
+    <section id="home">
+      <Image className="scene" key={slide} src={"/"+slide+".webp"} fill unoptimized preload alt={views[slide]}/>
+      <header>
+        <Brand/>
+        <nav className={open?"opened":""}>{links.map(label=><a key={label} href={"#"+label.toLowerCase().replace(" us","")} onClick={()=>menu(false)}>{label}</a>)}</nav>
+        <Button asChild variant="glass" className="contact"><a href="#contact" onClick={()=>menu(false)}>Get in Touch <Arrow angle={-45}/></a></Button>
+        <Button variant="glass" size="icon" className="toggle" aria-label="Toggle navigation" aria-expanded={open} onClick={()=>menu(!open)}>{open?"×":"☰"}</Button>
+      </header>
+      <div className="intro">
+        <small>Premium Exterior Cladding</small>
+        <h1>The Art of<br/>Modern <em>Exteriors</em></h1>
+        <p>Discover WPC louvers and HPL panels that bring warmth, depth and character to every façade.</p>
+        <Button asChild size="lg" className="cta"><a href="#products">Explore Products <Arrow/></a></Button>
+      </div>
+      <div className="controls">
+        <div className="thumbs">{views.map((name,i)=><Button variant="thumbnail" size="preview" key={name} aria-pressed={slide===i} onClick={()=>show(i)}><Image src={"/"+i+".webp"} width={100} height={64} alt={name}/></Button>)}</div>
+      </div>
+    </section>
+    <section id="about" className="split">
+      <div><small>About Vellora</small><h2>Texture, light<br/>and shadow.</h2></div>
+      <p>Vellora brings together two exterior finishes for modern architecture. Fluted wood composite louvers cast fine shadows that shift throughout the day. Smooth high-pressure laminate panels give the eye a place to rest. Use them together to frame a balcony or highlight an entrance.</p>
+    </section>
+    <section id="products">
+      <small>Our products</small><h2>Exterior collection</h2>
+      <div className="grid">
+        <article><Image src="/5.webp" width={736} height={981} alt="Four fluted composite samples"/><h3>WPC Louvers</h3><p>Interlocking wood plastic composite panels with a protective PE layer and a wood-grain finish.</p>
+        <Accordion type="single" collapsible><AccordionItem value="info"><AccordionTrigger>Panel specifications</AccordionTrigger><AccordionContent><p>219 mm wide × 26 mm deep. The hollow profile combines wood powder and polyethylene with a co-extruded surface that resists moisture and stains.</p><Image src="/profile.jpg" width={579} height={177} alt="Dimensioned four-rib panel section"/></AccordionContent></AccordionItem></Accordion></article>
+        <article><Image src="/hpl.jpg" width={600} height={900} alt="Dark textured HPL finish 6002"/><h3>HPL Panels</h3><p>High-pressure laminate sheets for broad, uninterrupted surfaces and contrasting façade accents.</p>
+        <Accordion type="single" collapsible><AccordionItem value="info"><AccordionTrigger>Finish details</AccordionTrigger><AccordionContent><p>Finish 6002 pairs a dark, mottled surface with warm wood tones. Ask for a sample to check the colour in daylight.</p><Button asChild variant="outline" className="mt-4"><a href="#contact">Request a sample <Arrow angle={-45}/></a></Button></AccordionContent></AccordionItem></Accordion></article>
+      </div>
+    </section>
+    <section id="gallery" className="split">
+      <Image src={"/"+(3+finish)+".webp"} width={1024} height={1024} alt={finish?"Charcoal façade":"Natural wood façade"}/>
+      <div><small>Gallery</small><h2>One home,<br/>two finishes.</h2><p>Compare the same façade in warm wood and cool charcoal.</p>
+      {["Natural wood","Charcoal"].map((name,i)=><Button variant="outline" key={name} aria-pressed={finish===i} onClick={()=>choose(i)}>{name}</Button>)}</div>
+    </section>
+    <section id="faqs" className="split">
+      <div><small>FAQs</small><h2>Common questions</h2></div>
+      <Accordion type="multiple">{[
+        ["Which panel should I choose?","Choose WPC louvers for a ribbed surface with deep shadow lines, or HPL for a flatter finish across larger areas."],
+        ["How do WPC panels fit together?","Each panel interlocks with the next along its edge. Ask your installer to confirm the support frame and fixing method for your wall."],
+        ["Can I compare finishes before ordering?","Use the enquiry form below to request samples. Include your preferred finish and city so we can check availability."]
+      ].map(([q,a])=><AccordionItem key={q} value={q}><AccordionTrigger>{q}</AccordionTrigger><AccordionContent><p>{a}</p></AccordionContent></AccordionItem>)}</Accordion>
+    </section>
+    <section id="contact" className="split">
+      <div><small>Get in touch</small><h2>Discuss your project</h2><p>Request a consultation, finish samples or product details.</p></div>
+      <form onSubmit={async e=>{
+        e.preventDefault();
+        const form=e.currentTarget;
+        setBusy(true);
+        try {
+          const result=await enquire(new FormData(form));
+          setMessage(result);
+          if(result.startsWith("Thank")) form.reset();
+        } catch {setMessage("Connection failed. Please try again.")}
+        finally {setBusy(false)}
+      }}>
+        <Input name="name" placeholder="Your name" aria-label="Your name" required maxLength={100}/>
+        <Input name="email" type="email" placeholder="Email address" aria-label="Email address" required maxLength={254}/>
+        <Textarea name="project" placeholder="Tell us about your project" aria-label="Project details" maxLength={1500}/>
+        <Button type="submit" size="lg" className="cta" disabled={busy}>{busy?"Saving…":"Send Enquiry"} <Arrow/></Button>
+        <p role="status">{message}</p>
+      </form>
+    </section>
+    <footer><Brand/><Button asChild variant="glass" size="sm"><a href="#home">Back to top <Arrow angle={-90}/></a></Button></footer>
+  </main>
+}
+
+
+
