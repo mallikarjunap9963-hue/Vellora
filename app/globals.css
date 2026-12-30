@@ -37,9 +37,11 @@ a,button{cursor:pointer}
 #contact input,#contact textarea{height:auto;border-radius:0;box-shadow:none}
 
 section,footer{padding:7vw var(--pad)}
-#home{isolation:isolate;position:relative;height:100vh;display:flex;flex-direction:column;padding-block:0;color:white;background:#222}
-.scene{z-index:-2;object-fit:cover}
-#home:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,12,20,.73),rgba(10,12,17,.43) 38%,transparent 77%),linear-gradient(#09122288,transparent 30%,transparent 65%,#080b10bd)}
+#home{isolation:isolate;overflow:clip;position:relative;height:100vh;display:flex;flex-direction:column;padding-block:0;color:white;background:#222}
+.scene{z-index:-3;object-fit:cover;opacity:0}
+.scene[aria-hidden=false]{z-index:-2;opacity:1}
+.scene:nth-child(2){object-position:center 40%}
+#home:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,12,20,.73),rgba(10,12,17,.56) 38%,transparent 77%),linear-gradient(#091222ce,transparent 32%,transparent 65%,#080b10bd)}
 header,nav,.brand,footer{display:flex;align-items:center}
 header,footer{justify-content:space-between}
 header{position:relative;z-index:5;height:104px;font-size:15px}
@@ -121,7 +123,7 @@ nav > a:first-child:after{display:none}
 .enquiry{height:38px;padding:0 10px;gap:5px;font-size:13px}
 section{padding-block:65px}
 
-#home:before{background:linear-gradient(#09122296,transparent 22%,#0b0e1699 44%,#080a10de)}
+#home:before{background:linear-gradient(#091222cc,#0b0e1644 22%,#0b0e16ae 44%,#080a10de)}
 .scene{object-position:58% center}
 
 .brand img{width:min(42vw,180px)}
@@ -171,3 +173,26 @@ h1{font-size:min(10vw,11vh);margin-block:1.5vh}
 }
 
 
+
+.hero-playback {
+  position:absolute;
+  bottom:clamp(12px,4vh,42px);
+  right:var(--pad);
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border:1px solid #fcca6099;
+  border-radius:50%;
+  color:var(--gold);
+  background:#09122299;
+}
+.hero-playback:hover{background:var(--gold);color:var(--navy)}
+@media(prefers-reduced-motion:no-preference){
+  .scene{transition:opacity 0s .9s}
+  .scene[aria-hidden=false]{transition:opacity .9s ease;animation:hero-zoom 6s ease-out both}
+  .intro{animation:hero-copy .75s ease-out both}
+  #home:has([aria-label="Play slideshow"]) .scene{animation-play-state:paused}
+}
+@keyframes hero-copy{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes hero-zoom{from{transform:scale(1.035)}to{transform:scale(1)}}

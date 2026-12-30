@@ -7,7 +7,7 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/
 import Image from "next/image";
 import logo from "@/public/logo.png";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Pause, Play } from "lucide-react";
 import { enquire } from "./actions";
 
 const groups = [
@@ -106,22 +106,71 @@ function Brand(){
   return <a className="brand" href="#home"><Image src={logo} width={240} height={80} alt="Vellora home"/></a>;
 }
 
+const slides = [
+  {
+    image: "/1.webp", alt: "Wood-clad villa framed by tropical palms",
+    label: "Premium Exterior Cladding", title: "The Art of", line: "Modern", accent: "Exteriors",
+    copy: "Discover WPC louvers and HPL panels that bring warmth, depth and character to every façade.",
+    link: "#products", action: "Explore Products",
+  },
+  {
+    image: "/4.webp", alt: "Charcoal fluted façade with a recessed timber entrance",
+    label: "WPC Louvers", title: "Bold Lines,", line: "Deep", accent: "Shadows",
+    copy: "See how vertical flutes catch the light in two distinct finishes, from natural wood to charcoal.",
+    link: "#gallery", action: "Compare Finishes",
+  },
+  {
+    image: "/0.webp", alt: "Walnut and graphite villa illuminated at dusk",
+    label: "Exterior Design Consultation", title: "Your Home,", line: "Your", accent: "Signature",
+    copy: "Share your plans with Vellora and find the right combination of colours, textures and profiles for your home.",
+    link: "#enquiry", action: "Discuss Your Project",
+  },
+];
+
+function Hero() {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const slide = slides[index];
+
+  useEffect(() => {
+    if (paused || focused) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setIndex(current => (current + 1) % slides.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, [paused, focused]);
+
+  return (
+    <section id="home" aria-label="Vellora exterior collections" aria-roledescription="carousel">
+      {slides.map(({ image, alt }, i) => (
+        <Image key={image} className="scene" src={image} fill unoptimized
+          loading="eager" fetchPriority={i === 0 ? "high" : "low"}
+          alt={alt} aria-hidden={i !== index} />
+      ))}
+      <Header/>
+      <div className="intro" key={slide.image} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}>
+        <small>{slide.label}</small>
+        <h1>{slide.title}<br/>{slide.line} <em>{slide.accent}</em></h1>
+        <p>{slide.copy}</p>
+        <Button asChild size="lg" className="cta">
+          <a href={slide.link}>{slide.action} <Arrow/></a>
+        </Button>
+      </div>
+      <button className="hero-playback" type="button" onClick={() => setPaused(value => !value)}
+        aria-label={paused ? "Play slideshow" : "Pause slideshow"}>
+        {paused ? <Play size={16}/> : <Pause size={16}/>}
+      </button>
+    </section>
+  );
+}
 export default function Home(){
   const [interest, setInterest] = useState("");
   const [finish,choose]=useState(0);
   const [message,setMessage]=useState("");
   const [busy,setBusy]=useState(false);
   return <main>
-    <section id="home">
-      <Image className="scene" src="/0.webp" fill unoptimized preload alt="Walnut and graphite villa at dusk"/>
-      <Header/>
-      <div className="intro">
-        <small>Premium Exterior Cladding</small>
-        <h1>The Art of<br/>Modern <em>Exteriors</em></h1>
-        <p>Discover WPC louvers and HPL panels that bring warmth, depth and character to every façade.</p>
-        <Button asChild size="lg" className="cta"><a href="#products">Explore Products <Arrow/></a></Button>
-      </div>
-    </section>
+    <Hero/>
     <section id="about" className="split">
       <div><small>About Vellora</small><h2>Texture, light<br/>and shadow.</h2></div>
       <p>Vellora brings together two exterior finishes for modern architecture. Fluted wood composite louvers cast fine shadows that shift throughout the day. Smooth high-pressure laminate panels give the eye a place to rest. Use them together to frame a balcony or highlight an entrance.</p>
