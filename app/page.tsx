@@ -8,12 +8,114 @@ import { useEffect, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { Header, Arrow, Contact } from "./site";
 import { Services, Features } from "./features";
+import { groups, productId, products } from "./products/catalog";
+import { Sample } from "./products/sample";
+
+const featured = ["604", "7049", "503", "101", "7055", "202", "1004", "6002"].map(code => {
+  const product = products.find(item => item.samples.some(sample => sample.code === code))!;
+  const finish = product.samples.find(sample => sample.code === code)!;
+  const hpl = product.category === "HPL Panels";
+  return {
+    code, material: hpl ? "HPL" : "WPC",
+    name: hpl ? product.name + " " + code : finish.name,
+    caption: hpl ? "HPL Panels" : product.name + " · " + code,
+    href: "/products/" + product.slug + "?finish=" + code,
+  };
+});
+
+const rangePreviews: Record<string, {photo:string; alt:string; copy:string; finish:string; code:string; slug:string}> = {
+  "WPC Louvers": {
+    photo: "/3.webp", alt: "Vertical fluted cladding on a contemporary home",
+    copy: "Choose a flute pattern to shape the lines and shadows across your façade.",
+    finish: "Teakwood", code: "601", slug: "four-fluted",
+  },
+  Decking: {
+    photo: "/samples/104.webp", alt: "Grooved walnut decking surface",
+    copy: "Compare board profiles for outdoor walkways, pool surrounds and terraces.",
+    finish: "Walnut", code: "104", slug: "h-decking",
+  },
+  "HPL Panels": {
+    photo: "/samples/7049.webp", alt: "Warm timber grain on a high-pressure laminate panel",
+    copy: "Explore wood grains, mineral textures and solid colours for broad exterior walls.",
+    finish: "Wood grain", code: "7049", slug: "wooden",
+  },
+};
+
+function ProductRanges() {
+  const [range, setRange] = useState(groups[0].heading);
+  const preview = rangePreviews[range];
+  return (
+    <section id="our-products" aria-labelledby="range-heading">
+      <div className="range-heading">
+        <small>Explore by category</small>
+        <h2 id="range-heading">Our <em>Products</em></h2>
+      </div>
+      <div className="range-picker">
+        <Accordion type="single" value={range} onValueChange={setRange}>
+          {groups.map(({heading, items}, i) => (
+            <AccordionItem key={heading} value={heading}>
+              <AccordionTrigger>
+                <span className="range-number">0{i+1}</span>
+                {heading}
+              </AccordionTrigger>
+              <AccordionContent>
+                <p>{rangePreviews[heading].copy}</p>
+                <div className="range-links">
+                  {items.map(item => (
+                    <Link key={item} href={"/products/" + productId(item)}>
+                      {item} <Arrow angle={-45}/>
+                    </Link>
+                  ))}
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+        <Link className="range-all" href="/products">View full collection <Arrow/></Link>
+      </div>
+      <figure className="range-photo">
+        <Image key={preview.photo} src={preview.photo} alt={preview.alt} fill
+          sizes="(max-width: 850px) 88vw, 45vw" />
+        <figcaption>
+          <Link href={"/products/"+preview.slug+"?finish="+preview.code}>
+            <Image src={"/samples/"+preview.code+".webp"} width={54} height={54} alt=""/>
+            <span><b>{preview.finish}</b>Finish {preview.code}</span>
+            <Arrow angle={-45}/>
+          </Link>
+        </figcaption>
+      </figure>
+    </section>
+  );
+}
+function FeaturedProducts() {
+  return (
+    <section id="featured-products" aria-labelledby="featured-title">
+      <small>Top featured collections</small>
+      <h2 id="featured-title">Our <em>Best Sellers</em></h2>
+      <div className="finish-grid">
+        {featured.map(({code,material,name,caption,href}) => (
+          <Link key={code} href={href} className="finish-card">
+            <div className="finish-image">
+              <Sample code={code} label={name}/>
+              <span>{material}</span>
+            </div>
+            <h3>{name}</h3>
+            <p>{caption}</p>
+          </Link>
+        ))}
+      </div>
+      <Button asChild variant="outline">
+        <Link href="/products">View All Products <Arrow/></Link>
+      </Button>
+    </section>
+  );
+}
 const slides = [
   {
     image: "/1.webp", alt: "Wood-clad villa framed by tropical palms",
     label: "Premium Exterior Cladding", title: "The Art of", line: "Modern", accent: "Exteriors",
     copy: "Discover WPC louvers and HPL panels that bring warmth, depth and character to every façade.",
-    link: "/products", action: "Explore Products",
+    link: "#our-products", action: "Explore Products",
   },
   {
     image: "/4.webp", alt: "Charcoal fluted façade with a recessed timber entrance",
@@ -70,7 +172,6 @@ export default function Home(){
   const [finish,choose]=useState(0);
   return <main id="top">
     <Hero/>
-    <Services/>
     <section id="about" aria-labelledby="about-title">
       <div className="about-photos">
         <Image className="about-house" src="/6.webp" width={786} height={700}
@@ -91,7 +192,10 @@ export default function Home(){
         </Button>
       </div>
     </section>
+    <Services/>
+    <ProductRanges/>
     <Features/>
+    <FeaturedProducts/>
     <section id="gallery" className="split">
       <Image src={"/"+(3+finish)+".webp"} width={1024} height={1024} alt={finish?"Charcoal façade":"Natural wood façade"}/>
       <div><small>Gallery</small><h2>One home,<br/>two finishes.</h2><p>Compare the same façade in warm wood and cool charcoal.</p>
@@ -108,3 +212,4 @@ export default function Home(){
     <Contact/>
   </main>
 }
+

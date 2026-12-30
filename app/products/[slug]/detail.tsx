@@ -8,8 +8,8 @@ import { Header, Contact, Arrow } from "../../site";
 import type { products } from "../catalog";
 import { Sample } from "../sample";
 
-export default function ProductDetail({product}:{product:typeof products[number]}){
-  const [selected,select]=useState(0);
+export default function ProductDetail({product, initialIndex=0}:{product:typeof products[number]; initialIndex?:number}){
+  const [selected,select]=useState(initialIndex);
   const [include,setInclude]=useState(true);
   const {name,category,material,description,use,profile,samples}=product;
   const sample=samples[selected];
@@ -47,3 +47,4 @@ export default function ProductDetail({product}:{product:typeof products[number]
     <Contact interest={include ? interest : ""} clear={()=>setInclude(false)}/>
   </main>
 }
+

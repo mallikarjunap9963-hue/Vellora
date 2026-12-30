@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Truck, ShieldCheck, Headset, CloudSunRain, Sun, ThermometerSun, Droplets, Paintbrush, BugOff } from "lucide-react";
+import { Truck, ShieldCheck, Headset } from "./service-icons";
+import { CloudSunRain, Sun, ThermometerSun, Droplets, Paintbrush, BugOff } from "./feature-icons";
 import { Button } from "@/components/ui/button";
 
 const services = [
@@ -14,7 +15,7 @@ export function Services() {
   return <aside className="services" aria-label="Customer services">
     {services.map(({icon: Icon, name, detail}) => (
       <div key={name}>
-        <Icon size={36} strokeWidth={1.45} aria-hidden="true"/>
+        <Icon/>
         <div><strong>{name}</strong>{name === "Online support" ? <a href="#contact">{detail}</a> : <span>{detail}</span>}</div>
       </div>
     ))}
@@ -58,10 +59,12 @@ export function Features() {
     <ul className="benefits">
       {benefits.map(({icon: Icon, name, ...details}) =>
         <li key={name}>
-          <Icon size={36} strokeWidth={1.45} aria-hidden="true"/>
+          <Icon/>
           <h3>{name}</h3>
           <p>{details[material]}</p>
         </li>)}
     </ul>
   </section>
 }
+
+
