@@ -80,19 +80,31 @@ function FeaturedProducts() {
 }
 const slides = [
   {
-    image: "/1.webp", alt: "Wood-clad villa framed by tropical palms",
+    image: "/hero/sunset-villa.webp", alt: "Wood-clad villa beside a pool at sunset",
     label: "Premium Exterior Cladding", title: "The Art of", line: "Modern", accent: "Exteriors",
     copy: "Discover WPC louvers and HPL panels that bring warmth, depth and character to every façade.",
     link: "#our-products", action: "Explore Products",
   },
   {
-    image: "/4.webp", alt: "Charcoal fluted façade with a recessed timber entrance",
+    image: "/hero/walnut-louvers.webp", alt: "Sunlight falling across walnut-toned entrance louvers",
     label: "WPC Louvers", title: "Bold Lines,", line: "Deep", accent: "Shadows",
-    copy: "See how vertical flutes catch the light in two distinct finishes, from natural wood to charcoal.",
-    link: "#before-after", action: "Compare Finishes",
+    copy: "Frame your entrance with vertical louvers that cast changing shadows throughout the day.",
+    link: "/products#wpc-louvers", action: "Explore Louvers",
   },
   {
-    image: "/0.webp", alt: "Walnut and graphite villa illuminated at dusk",
+    image: "/hero/poolside-deck.webp", alt: "Grooved decking beside a garden pool and outdoor lounge",
+    label: "Outdoor Decking", title: "Room to", line: "Live", accent: "Outdoors",
+    copy: "Compare decking boards and tiles for your balcony, garden terrace or poolside seating area.",
+    link: "/products#decking", action: "Explore Decking",
+  },
+  {
+    image: "/hero/hpl-facade.webp", alt: "Contemporary façade with pale panels and warm wood accents",
+    label: "HPL Panels", title: "Clean Lines,", line: "Rich", accent: "Textures",
+    copy: "Pair wood grain with solid colours or mineral finishes to define the edges of your façade.",
+    link: "/products#hpl-panels", action: "Explore HPL Panels",
+  },
+  {
+    image: "/hero/evening-courtyard.webp", alt: "Warmly lit villa courtyard at dusk",
     label: "Exterior Design Consultation", title: "Your Home,", line: "Your", accent: "Signature",
     copy: "Share your plans with Vellora and find the right combination of colours, textures and profiles for your home.",
     link: "#enquiry", action: "Discuss Your Project",
@@ -120,7 +132,6 @@ function Hero() {
           loading="eager" fetchPriority={i === 0 ? "high" : "low"}
           alt={alt} aria-hidden={i !== index} />
       ))}
-      <Header/>
       <div className="intro" key={slide.image} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}>
         <small>{slide.label}</small>
         <h1>{slide.title}<br/>{slide.line} <em>{slide.accent}</em></h1>
@@ -167,6 +178,7 @@ export default function Home(){
   const [interest, setInterest] = useState("");
 
   return <main id="top">
+    <Header/>
     <Hero/>
     <section id="about" aria-labelledby="about-title">
       <div className="about-photos">

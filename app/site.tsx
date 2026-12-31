@@ -13,6 +13,7 @@ import { enquire } from "./actions";
 import { groups, productId } from "./products/catalog";
 
 export function Header() {
+  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
   const hovering = useRef(false);
@@ -25,6 +26,13 @@ export function Header() {
   }
 
   useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 12);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  useEffect(() => {
     function outside(event: PointerEvent) {
       if (!header.current?.contains(event.target as Node)) close();
     }
@@ -33,7 +41,7 @@ export function Header() {
   }, []);
 
   return (
-    <header ref={header}
+    <header ref={header} data-solid={scrolled || open}
       onClick={event => { if ((event.target as Element).closest("a")) close(); }}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) close(); }}
       onKeyDown={event => {
