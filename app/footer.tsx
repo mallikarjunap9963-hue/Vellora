@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight, MapPin, Phone } from "lucide-react";
@@ -10,6 +11,11 @@ import { SocialLinks } from "./social";
 
 const address = "Kothari Centrum, 4th Floor, Office No. 431, Kondapur, Hyderabad";
 const phone = "+91 70138 90950";
+
+function CopyrightYear() {
+  return new Date().getFullYear();
+}
+
 export function Footer() {
   return (
     <footer className={styles.footer}>
@@ -51,7 +57,7 @@ export function Footer() {
         </div>
       </div>
       <div className={styles.base}>
-        <span>© {new Date().getFullYear()} Vellora. All rights reserved.</span>
+        <span>© <Suspense fallback={null}><CopyrightYear /></Suspense> Vellora. All rights reserved.</span>
         <a href="#top">Back to top <ArrowUp size={17}/></a>
       </div>
     </footer>
