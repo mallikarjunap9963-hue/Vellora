@@ -1,7 +1,8 @@
 "use client";
 
+import styles from "./ranges.module.css";
+import compare from "./compare.module.css";
 import { Button } from "@/components/ui/button"
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -23,67 +24,34 @@ const featured = ["604", "7049", "503", "101", "7055", "202", "1004", "6002"].ma
   };
 });
 
-const rangePreviews: Record<string, {photo:string; alt:string; copy:string; finish:string; code:string; slug:string}> = {
-  "WPC Louvers": {
-    photo: "/3.webp", alt: "Vertical fluted cladding on a contemporary home",
-    copy: "Choose a flute pattern to shape the lines and shadows across your façade.",
-    finish: "Teakwood", code: "601", slug: "four-fluted",
-  },
-  Decking: {
-    photo: "/samples/104.webp", alt: "Grooved walnut decking surface",
-    copy: "Compare board profiles for outdoor walkways, pool surrounds and terraces.",
-    finish: "Walnut", code: "104", slug: "h-decking",
-  },
-  "HPL Panels": {
-    photo: "/samples/7049.webp", alt: "Warm timber grain on a high-pressure laminate panel",
-    copy: "Explore wood grains, mineral textures and solid colours for broad exterior walls.",
-    finish: "Wood grain", code: "7049", slug: "wooden",
-  },
+
+
+const categoryImages: Record<string, string> = {
+  "WPC Louvers": "/samples/601.webp",
+  Decking: "/samples/104.webp",
+  "HPL Panels": "/samples/7049.webp",
 };
 
 function ProductRanges() {
-  const [range, setRange] = useState(groups[0].heading);
-  const preview = rangePreviews[range];
   return (
-    <section id="our-products" aria-labelledby="range-heading">
-      <div className="range-heading">
-        <small>Explore by category</small>
-        <h2 id="range-heading">Our <em>Products</em></h2>
+    <section id="our-products" className={styles.range} aria-labelledby="range-heading">
+      <div className={styles.top}>
+        <div>
+          <small>Exterior collections</small>
+          <h2 id="range-heading">Our <em>Products</em></h2>
+        </div>
+        <Button asChild><Link href="/products">View all products <Arrow/></Link></Button>
       </div>
-      <div className="range-picker">
-        <Accordion type="single" value={range} onValueChange={setRange}>
-          {groups.map(({heading, items}, i) => (
-            <AccordionItem key={heading} value={heading}>
-              <AccordionTrigger>
-                <span className="range-number">0{i+1}</span>
-                {heading}
-              </AccordionTrigger>
-              <AccordionContent>
-                <p>{rangePreviews[heading].copy}</p>
-                <div className="range-links">
-                  {items.map(item => (
-                    <Link key={item} href={"/products/" + productId(item)}>
-                      {item} <Arrow angle={-45}/>
-                    </Link>
-                  ))}
-                </div>
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-        <Link className="range-all" href="/products">View full collection <Arrow/></Link>
-      </div>
-      <figure className="range-photo">
-        <Image key={preview.photo} src={preview.photo} alt={preview.alt} fill
-          sizes="(max-width: 850px) 88vw, 45vw" />
-        <figcaption>
-          <Link href={"/products/"+preview.slug+"?finish="+preview.code}>
-            <Image src={"/samples/"+preview.code+".webp"} width={54} height={54} alt=""/>
-            <span><b>{preview.finish}</b>Finish {preview.code}</span>
-            <Arrow angle={-45}/>
+      <div className={styles.grid}>
+        {groups.map(({heading}) => (
+          <Link key={heading} href={"/products#" + productId(heading)}>
+            <Image src={categoryImages[heading]} alt="" fill
+              sizes="(max-width: 760px) 90vw, 30vw"/>
+            <h3>{heading}</h3>
+            <span><Arrow angle={-45}/></span>
           </Link>
-        </figcaption>
-      </figure>
+        ))}
+      </div>
     </section>
   );
 }
@@ -121,7 +89,7 @@ const slides = [
     image: "/4.webp", alt: "Charcoal fluted façade with a recessed timber entrance",
     label: "WPC Louvers", title: "Bold Lines,", line: "Deep", accent: "Shadows",
     copy: "See how vertical flutes catch the light in two distinct finishes, from natural wood to charcoal.",
-    link: "#gallery", action: "Compare Finishes",
+    link: "#before-after", action: "Compare Finishes",
   },
   {
     image: "/0.webp", alt: "Walnut and graphite villa illuminated at dusk",
@@ -168,8 +136,36 @@ function Hero() {
     </section>
   );
 }
+function BeforeAfter() {
+  const [detail, setDetail] = useState(false);
+  return (
+    <section id="before-after" className={compare.section} aria-labelledby="compare-title">
+      <div className={compare.heading}>
+        <div>
+          <small>Façade visualisation</small>
+          <h2 id="compare-title">Before <em>&amp; After</em></h2>
+        </div>
+        <div className={compare.views} role="group" aria-label="Comparison view">
+          <button aria-pressed={!detail} onClick={() => setDetail(false)}>Full view</button>
+          <button aria-pressed={detail} onClick={() => setDetail(true)}>Close-up</button>
+        </div>
+      </div>
+      <div className={compare.pair} data-detail={detail}>
+        <figure>
+          <Image src="/before-plain.png" alt="Home with plain off-white walls and glass balcony railings before cladding" fill sizes="(max-width:700px) 90vw, 44vw"/>
+          <figcaption>Before</figcaption>
+        </figure>
+        <figure>
+          <Image src="/1.webp" alt="The same home with warm wood cladding framing the balcony and entrance" fill sizes="(max-width:700px) 90vw, 44vw"/>
+          <figcaption>After</figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
 export default function Home(){
-  const [finish,choose]=useState(0);
+  const [interest, setInterest] = useState("");
+
   return <main id="top">
     <Hero/>
     <section id="about" aria-labelledby="about-title">
@@ -196,20 +192,23 @@ export default function Home(){
     <ProductRanges/>
     <Features/>
     <FeaturedProducts/>
-    <section id="gallery" className="split">
-      <Image src={"/"+(3+finish)+".webp"} width={1024} height={1024} alt={finish?"Charcoal façade":"Natural wood façade"}/>
-      <div><small>Gallery</small><h2>One home,<br/>two finishes.</h2><p>Compare the same façade in warm wood and cool charcoal.</p>
-      {["Natural wood","Charcoal"].map((name,i)=><Button variant="outline" key={name} aria-pressed={finish===i} onClick={()=>choose(i)}>{name}</Button>)}</div>
+    <BeforeAfter/>
+    <section id="consultation" aria-labelledby="consultation-title">
+      <div>
+        <small>Project guidance</small>
+        <h2 id="consultation-title">Free <em>Consultation</em></h2>
+        <p>Choosing a finish for your home or commercial space? Talk through your plans with Vellora in a free consultation.</p>
+        <p>We’ll help you compare WPC louvers, HPL panels and decking, and narrow down colours and textures that suit your space and budget.</p>
+        <p>Tell us which part of your property you’re working on and the look you have in mind.</p>
+        <Button asChild size="lg">
+          <a href="#enquiry" onClick={() => setInterest("Free consultation")}>Request a consultation <Arrow angle={-45}/></a>
+        </Button>
+      </div>
+      <Image src="/consultation.png" width={1254} height={1254} sizes="(max-width: 850px) 90vw, 38vw"
+        alt="A consultant showing a couple a fluted cladding sample alongside their house plans"/>
     </section>
-    <section id="faqs" className="split">
-      <div><small>FAQs</small><h2>Common questions</h2></div>
-      <Accordion type="multiple">{[
-        ["Which panel should I choose?","Choose WPC louvers for a ribbed surface with deep shadow lines, or HPL for a flatter finish across larger areas."],
-        ["How do WPC panels fit together?","Each panel interlocks with the next along its edge. Ask your installer to confirm the support frame and fixing method for your wall."],
-        ["Can I compare finishes before ordering?","Use the enquiry form below to request samples. Include your preferred finish and city so we can check availability."]
-      ].map(([q,a])=><AccordionItem key={q} value={q}><AccordionTrigger>{q}</AccordionTrigger><AccordionContent><p>{a}</p></AccordionContent></AccordionItem>)}</Accordion>
-    </section>
-    <Contact/>
+
+    <Contact interest={interest} clear={() => setInterest("")}/>
   </main>
 }
 

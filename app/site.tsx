@@ -1,8 +1,8 @@
 "use client";
 
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
+import { EnquiryFields, enquiryData } from "./enquiry-fields";
+import styles from "./contact.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import logo from "@/public/logo.png";
@@ -79,12 +79,13 @@ export function Header() {
             </div>
           </div>
         ))}
-        <Link href="/#gallery">Gallery</Link>
+        <Link href="/#before-after">Gallery</Link>
         <Link href="/#about">About Us</Link>
         <a href="#contact">Contact Us</a>
       </nav>
-      <Button asChild className="enquiry">
-        <a href="#enquiry">Enquiry <Arrow angle={-45}/></a>
+      <Button className="enquiry" aria-haspopup="dialog" aria-controls="consultation-dialog"
+        onClick={() => document.querySelector<HTMLDialogElement>("#consultation-dialog")?.showModal()}>
+        Enquiry <Arrow angle={-45}/>
       </Button>
     </header>
   );
@@ -101,30 +102,29 @@ function Brand(){
 export function Contact({interest = "", clear}: {interest?: string; clear?: () => void}) {
   const [message,setMessage]=useState("");
   const [busy,setBusy]=useState(false);
-  return <>    <section id="contact" className="split">
-      <div><small>Get in touch</small><h2>Discuss your project</h2><p>Request a consultation, finish samples or product details.</p></div>
-      <form id="enquiry" tabIndex={-1} onSubmit={async e=>{
-        e.preventDefault();
-        const form=e.currentTarget;
-        setBusy(true);
-        try {
-          const data = new FormData(form);
-          if (interest) data.set("project", interest + "\n" + data.get("project"));
-          const result = await enquire(data);
-          setMessage(result);
-          if(result.startsWith("Thank")) { form.reset(); clear?.(); }
-        } catch {setMessage("Connection failed. Please try again.")}
-        finally {setBusy(false)}
-      }}>
-        {interest && <Button type="button" variant="glass" onClick={() => clear?.()} aria-label="Remove selected product">{interest} ×</Button>}
-        <Input name="name" placeholder="Your name" aria-label="Your name" required maxLength={100}/>
-        <Input name="email" type="email" placeholder="Email address" aria-label="Email address" required maxLength={254}/>
-        <Textarea name="project" placeholder="Tell us about your project" aria-label="Project details" maxLength={interest ? 1499 - interest.length : 1500}/>
-        <Button type="submit" size="lg" className="cta" disabled={busy}>{busy?"Saving…":"Send Enquiry"} <Arrow/></Button>
-        <p role="status">{message}</p>
-      </form>
-    </section>
-    <footer><Brand/><Button asChild variant="glass" size="sm"><a href="#top">Back to top <Arrow angle={-90}/></a></Button></footer>
-  </>
+  return <section id="contact" className={styles.contact} aria-labelledby="contact-title">
+    <Image src="/terrace.png" alt="" fill sizes="100vw" className={styles.scene}/>
+    <div className={styles.intro}>
+      <small>Get in touch</small>
+      <h2 id="contact-title">Discuss your<br/><em>project</em></h2>
+      <p>Request a consultation, finish samples or product details.</p>
+    </div>
+    <form id="enquiry" aria-label="Project enquiry" tabIndex={-1} onSubmit={async e=>{
+      e.preventDefault();
+      if (busy) return;
+      const form=e.currentTarget;
+      setBusy(true);
+      setMessage("");
+      try {
+        const result = await enquire(enquiryData(form));
+        setMessage(result);
+        if(result.startsWith("Thank")) { form.reset(); clear?.(); }
+      } catch {setMessage("Connection failed. Please try again.")}
+      finally {setBusy(false)}
+    }}>
+      <EnquiryFields interest={interest}/>
+      <Button type="submit" size="lg" disabled={busy}>{busy?"Sending…":"Send Enquiry"} <Arrow angle={-45}/></Button>
+      {message && <p role="status">{message}</p>}
+    </form>
+  </section>
 }
-

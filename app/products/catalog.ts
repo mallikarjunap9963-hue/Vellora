@@ -1,6 +1,6 @@
 export const groups = [
   { title: "Products", heading: "WPC Louvers", items: ["Three Fluted", "Four Fluted", "Five Fluted"] },
-  { title: "Decking", heading: "Decking", items: ["O Decking", "H Decking"] },
+  { title: "Decking", heading: "Decking", items: ["O Decking", "H Decking", "Decking Tiles"] },
   { title: "HPL", heading: "HPL Panels", items: ["Wooden", "Abstract", "Solid"] },
 ];
 
@@ -38,6 +38,11 @@ export const products = [
     name:"H Decking", category:"Decking", material:"Wood plastic composite",
     description:"A grooved decking surface with a choice of warm timber tones and neutral shades. Run the boards along a path or across a terrace to define the direction of the space.",
     use:"Patios and outdoor walkways", profile:"H-Deck · Side 2", samples:finishes(101,tones.slice(0,5)),
+  },
+  {
+    name:"Decking Tiles", category:"Decking", material:"Outdoor flooring",
+    description:"Create a patterned terrace or balcony with individual decking tiles. Alternate the direction of the grain for a checkerboard layout or align the tiles for continuous lines.",
+    use:"Balconies, patios and terraces", profile:"Modular tile", samples:[],
   },
   {
     name:"Wooden", category:"HPL Panels", material:"High-pressure laminate",

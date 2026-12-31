@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Arrow, Contact, Header } from "../site";
-import { groups, products } from "./catalog";
+import { groups, productId, products } from "./catalog";
 import { Sample } from "./sample";
 
 export const metadata = { title:"Exterior collection | Vellora" };
@@ -12,7 +12,7 @@ export default function Products() {
       <small>Our products</small>
       <h1>Exterior collection</h1>
       {groups.map(({heading}) => (
-        <div className="collection" key={heading}>
+        <div id={productId(heading)} className="collection" key={heading}>
           <h2>{heading}</h2>
           <div className="product-cards">
             {products.filter(p=>p.category===heading).map(product=>(

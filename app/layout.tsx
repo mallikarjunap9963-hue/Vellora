@@ -1,3 +1,6 @@
+import { SocialLinks } from "./social";
+import { Footer } from "./footer";
+import { ConsultationDialog } from "./consultation-dialog";
 import "./globals.css";
 
 export const metadata = {
@@ -7,5 +10,5 @@ export const metadata = {
 };
 
 export default function Layout({children}: {children: React.ReactNode}) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body>{children}<Footer/><SocialLinks/><ConsultationDialog/></body></html>;
 }
