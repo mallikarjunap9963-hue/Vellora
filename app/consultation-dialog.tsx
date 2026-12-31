@@ -26,7 +26,10 @@ export function ConsultationDialog() {
       onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
       <div className={styles.panel}>
         <div className={styles.photo}>
-          <Image src="/consultation-villa.png" alt="Contemporary home with warm timber-look louvers" fill sizes="(max-width:680px) 100vw, 420px"/>
+          <picture>
+            <source media="(max-width:680px)" srcSet="/hero/mobile/sunset-villa.webp"/>
+            <Image src="/consultation-villa.png" alt="" fill sizes="420px"/>
+          </picture>
           <Image className={styles.logo} src="/logo.png" width={186} height={62} alt="Vellora"/>
         </div>
         <button className={styles.close} type="button" aria-label="Close consultation" onClick={()=>dialog.current?.close()}><X size={19}/></button>

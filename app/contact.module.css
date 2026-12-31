@@ -7,7 +7,8 @@
   gap:6vw;
   padding-block:clamp(60px,6vw,112px);
 }
-.scene {object-fit:cover;z-index:-2}
+.backdrop {position:absolute;inset:0;z-index:-2}
+.scene {object-fit:cover}
 .contact::before {
   content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(90deg,#090f1de6,#10152180 53%,#0a101d33);
@@ -33,6 +34,7 @@
 .contact button:hover {filter:brightness(1.06)}
 .contact form p {font-size:15px;line-height:1.4}
 @media(max-width:800px){
+  .scene {object-position:center top}
   .contact {grid-template-columns:minmax(0,1fr);gap:28px;padding-block:44px}
   .contact::before {background:linear-gradient(#0b1121bf,#0b11217a)}
   .contact form,.intro {max-width:540px;width:100%;justify-self:center}

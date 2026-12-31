@@ -111,7 +111,10 @@ export function Contact({interest = "", clear}: {interest?: string; clear?: () =
   const [message,setMessage]=useState("");
   const [busy,setBusy]=useState(false);
   return <section id="contact" className={styles.contact} aria-labelledby="contact-title">
-    <Image src="/terrace.png" alt="" fill sizes="100vw" className={styles.scene}/>
+    <picture className={styles.backdrop}>
+      <source media="(max-width: 800px)" srcSet="/hero/mobile/evening-courtyard.webp" />
+      <Image src="/terrace.png" alt="" fill sizes="100vw" className={styles.scene}/>
+    </picture>
     <div className={styles.intro}>
       <small>Get in touch</small>
       <h2 id="contact-title">Discuss your<br/><em>project</em></h2>
