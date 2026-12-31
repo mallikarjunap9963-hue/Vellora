@@ -115,23 +115,51 @@ function Hero() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [focused, setFocused] = useState(false);
+  const [fallbacks, setFallbacks] = useState<string[]>([]);
   const slide = slides[index];
 
   useEffect(() => {
     if (paused || focused) return;
-    const timer = window.setInterval(() => {
-      if (!document.hidden) setIndex(current => (current + 1) % slides.length);
-    }, 6000);
-    return () => window.clearInterval(timer);
-  }, [paused, focused]);
+    const modal = document.getElementById("consultation-dialog");
+    const images = document.querySelectorAll<HTMLImageElement>("#home .scene img");
+    let timer: number;
+    function restart() {
+      window.clearInterval(timer);
+      timer = window.setInterval(() => {
+        if (document.hidden || modal?.hasAttribute("open")) return;
+        for (let step = 1; step < slides.length; step++) {
+          const next = (index + step) % slides.length;
+          const img = images[next];
+          if (!img?.complete) return;
+          if (img.naturalWidth) {
+            setIndex(next);
+            return;
+          }
+        }
+      }, 6000);
+    }
+    restart();
+    modal?.addEventListener("close", restart);
+    return () => {
+      modal?.removeEventListener("close", restart);
+      window.clearInterval(timer);
+    };
+  }, [paused, focused, index]);
 
   return (
     <section id="home" aria-label="Vellora exterior collections" aria-roledescription="carousel">
       {slides.map(({ image, alt }, i) => (
         <picture key={image} className="scene" aria-hidden={i !== index}>
-          <source media="(max-width: 740px) and (orientation: portrait)"
-            srcSet={image.replace("/hero/", "/hero/mobile/")} />
+          {!fallbacks.includes(image) && (
+            <source media="(max-width: 740px) and (orientation: portrait)"
+              srcSet={image.replace("/hero/", "/hero/mobile/")} />
+          )}
           <Image src={image} fill unoptimized
+            onError={event => {
+              if (event.currentTarget.currentSrc.includes("/hero/mobile/")) {
+                setFallbacks(previous => [...previous, image]);
+              }
+            }}
             loading="eager" fetchPriority={i === 0 ? "high" : "low"} alt={alt} />
         </picture>
       ))}
