@@ -26,10 +26,19 @@ const featured = ["604", "7049", "503", "101", "7055", "202", "1004", "6002"].ma
 
 
 
-const categoryImages: Record<string, string> = {
-  "WPC Louvers": "/samples/601.webp",
-  Decking: "/samples/104.webp",
-  "HPL Panels": "/samples/7049.webp",
+const rangePreviews: Record<string, {scene:string; finishes:string[]; caption:string}> = {
+  "WPC Louvers": {
+    scene:"walnut-louvers", finishes:["605","604","601"],
+    caption:"Fluted profiles for walls and entrances",
+  },
+  Decking: {
+    scene:"poolside-deck", finishes:["103","102","101"],
+    caption:"Boards and tiles for terraces and patios",
+  },
+  "HPL Panels": {
+    scene:"hpl-facade", finishes:["6002","1002","7049"],
+    caption:"Wood, abstract and solid façade finishes",
+  },
 };
 
 function ProductRanges() {
@@ -43,14 +52,26 @@ function ProductRanges() {
         <Button asChild><Link href="/products">View all products <Arrow/></Link></Button>
       </div>
       <div className={styles.grid}>
-        {groups.map(({heading}) => (
-          <Link key={heading} href={"/products#" + productId(heading)}>
-            <Image src={categoryImages[heading]} alt="" fill
-              sizes="(max-width: 760px) 90vw, 30vw"/>
-            <h3>{heading}</h3>
-            <span><Arrow angle={-45}/></span>
-          </Link>
-        ))}
+        {groups.map(({heading}) => {
+          const {scene,finishes,caption}=rangePreviews[heading];
+          return (
+            <Link className={styles.card} key={heading} href={"/products#" + productId(heading)}>
+              <div className={styles.photo}>
+                <Image src={`/hero/mobile/${scene}.webp`} alt="" fill
+                  sizes="(max-width: 760px) 90vw, 30vw"/>
+              </div>
+              <div className={styles.samples} aria-hidden="true">
+                {finishes.map(code => (
+                  <span key={code}><Image src={`/samples/${code}.webp`} alt="" fill sizes="96px"/></span>
+                ))}
+              </div>
+              <div className={styles.info}>
+                <div><h3>{heading}</h3><p>{caption}</p></div>
+                <span className={styles.arrow}><Arrow angle={-45}/></span>
+              </div>
+            </Link>
+          );
+        })}
       </div>
     </section>
   );

@@ -30,32 +30,79 @@
 .content button:hover {filter:brightness(1.06)}
 .content [role=alert] {color:#99280e;font-size:14px}
 .content [role=status] svg {color:var(--gold-ink);margin-block:18px}
-@media(max-width:680px){
-  .modal {width:min(92vw,430px);background:#101628}
-  .panel {display:block;padding-top:clamp(96px,20svh,190px)}
-  .photo {position:absolute;inset:0}
-  .photo::before {background:linear-gradient(#080e1bb8, #080e1b33 16%, #080e1bd9 40%, #080e1bf5)}
-  .logo {width:min(42vw,160px);margin:14px 16px}
-  .close {width:44px;height:44px;top:12px;right:12px;background:#101628cc;color:white;border-color:#ffffff70}
-  .close:hover {color:var(--navy)}
-  .content {position:relative;padding:12px 20px 20px;color:white}
-  .content :is(small,em),.content [role=status] svg {color:var(--gold)}
-  .content small:before {background:var(--gold)}
-  .content h2 {margin:7px 0;font-size:clamp(29px,9vw,42px);color:white}
-  .content p {margin-bottom:14px;font-size:14px;color:#f2f3f6}
-  .content form {gap:10px}
-  .content label span {color:#d5d9e2}
-  .content :is(input,select) {margin-top:4px;background:#fffdf9}
-  .content input::placeholder {color:#737785;opacity:1}
-  .content button {min-height:46px;font-size:14px;padding-inline:10px;white-space:normal}
-  .content [role=alert] {color:#ffcbbe}
-}
-@media(max-width:680px) and (max-height:710px){
-  .panel {padding-top:84px}
-  .content > p {display:none}
-  .content h2 {margin-bottom:14px}
-}
 @media(prefers-reduced-motion:no-preference){
   .modal[open] {animation:enter .32s ease-out}
   @keyframes enter {from{opacity:0;transform:translateY(14px)}}
+}
+@media(max-width:680px){
+  .modal {
+    --room:calc(var(--visible-height,100dvh) - 24px);
+    inset:auto 0;
+    transform:translateY(-50%);
+    top:calc(var(--visible-top,0px) + var(--visible-height,100dvh) / 2);
+    margin:0 auto;
+    width:min(94vw,430px);
+    max-width:none;
+    max-height:var(--room);
+    overflow:hidden;
+    background:#101628;
+    border-radius:24px;
+  }
+  .panel {display:block}
+  .photo {position:absolute;inset:0 0 auto;height:52%;min-height:180px}
+  .photo picture img {object-position:center 49%}
+  .photo::before {
+    background:linear-gradient(100deg,#091022b8,transparent 95%),
+               linear-gradient(#08102055,transparent 22%,#091123bb 60%,#091123);
+  }
+  .logo {width:min(37vw,144px);margin:14px 18px}
+  .close {
+    z-index:2;top:12px;right:12px;width:44px;height:44px;
+    background:#11192bba;border-color:#ffffff65;color:white;
+    backdrop-filter:blur(8px);
+  }
+  .close:focus-visible {outline:2px solid var(--gold);outline-offset:2px}
+  .close:hover {color:var(--navy);background:var(--gold)}
+  .content {
+    position:relative;display:flex;flex-direction:column;
+    padding:0;max-height:var(--room);
+  }
+  .content small {
+    margin:clamp(68px,calc(var(--room) - 535px),140px) 22px 0;
+    font-size:10px;letter-spacing:1.8px;color:var(--gold-light);
+  }
+  .content small:before {background:currentColor}
+  .content h2 {
+    margin:7px 20px 20px;font-size:clamp(28px,9.5vw,42px);
+    line-height:1.07;color:white;
+  }
+  .content em {color:var(--gold-light)}
+  .content > p {display:none}
+  .content form,.content [role=status] {
+    background:#fffdf9;border-radius:22px 22px 0 0;
+    padding:20px clamp(16px,5vw,24px) 22px;
+    overflow-y:auto;overscroll-behavior:contain;scroll-padding:16px;
+  }
+  .content form {gap:12px;grid-template-columns:minmax(0,1fr)}
+  .content label {min-width:0;line-height:16px}
+  .content :is(input,select) {
+    margin-top:5px;height:46px;border-radius:12px;border-color:#dcd7cf;
+    font-size:16px;
+  }
+  .content input::placeholder {color:#777b86;opacity:1}
+  .content button {
+    margin-top:4px;min-height:48px;height:auto;padding:12px 8px;
+    font-size:14px;white-space:normal;gap:8px;
+  }
+  .content [role=status] {text-align:center}
+  .content [role=status] svg {margin:0 auto 14px}
+}
+@media(max-width:680px) and (max-height:660px){
+  .content form {gap:8px;padding-block:16px}
+  .content :is(input,select) {height:44px;margin-top:4px}
+  .content h2 {margin-bottom:14px}
+}
+@media(max-width:680px) and (prefers-reduced-motion:no-preference){
+  .modal[open] {animation-name:phoneEnter}
+  @keyframes phoneEnter {from{opacity:0;transform:translateY(calc(-50% + 12px))}}
 }

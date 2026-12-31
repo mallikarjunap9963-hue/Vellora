@@ -1,36 +1,91 @@
-.range {color:var(--navy);padding-block:clamp(48px,5vw,90px)}
-.top {display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
+.range {
+  color:var(--navy);
+  padding-block:clamp(52px,5vw,90px);
+}
+.top,.info {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.top {margin-bottom:clamp(28px,3vw,52px)}
 .top h2 {margin:12px 0 0}
 .top em {color:var(--gold-ink)}
-.grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.7vw,32px)}
-.grid a {
-  position:relative;isolation:isolate;overflow:hidden;border-radius:18px;
-  display:flex;align-items:flex-end;justify-content:space-between;
-  aspect-ratio:1/1.1;padding:clamp(16px,1.65vw,32px);color:white;background:#34261e;
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(18px,2vw,38px);
 }
-.grid img {object-fit:cover;z-index:-2}
-.grid a::before {
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(transparent 44%,rgba(9,14,23,.16) 60%,rgba(9,14,23,.88));
+.card {
+  --chip:clamp(48px,4.8vw,86px);
+  display:block;
+  border-radius:18px;
 }
-.grid h3 {font-size:clamp(26px,2.55vw,52px);letter-spacing:-.035em;margin:0;line-height:1.25}
-.grid span {
-  display:grid;place-items:center;border-radius:50%;width:clamp(36px,3.2vw,54px);
-  aspect-ratio:1;flex:none;background:var(--logo-gold);color:var(--navy);
+.photo {
+  position:relative;
+  overflow:hidden;
+  border-radius:18px;
+  aspect-ratio:1.06;
+  background:#dfd7c9;
 }
-.grid svg {width:20px}
-.grid a:focus-visible {outline:3px solid var(--gold-ink);outline-offset:4px}
+.photo img {object-fit:cover;object-position:50% 35%}
+.card:nth-child(2) .photo img {object-position:center 55%}
+.samples {
+  position:relative;
+  display:flex;
+  align-items:end;
+  width:fit-content;
+  padding-left:calc(var(--chip)*.64);
+  margin-top:calc(var(--chip)*-1.08);
+  margin-bottom:22px;
+  filter:drop-shadow(0 5px 8px #24160530);
+}
+.samples span {
+  position:relative;
+  width:var(--chip);
+  aspect-ratio:.76;
+  transform-origin:bottom center;
+  overflow:hidden;
+  border-radius:7px;
+  border:3px solid #fffdf9;
+  box-shadow:-2px 0 6px #23150036;
+}
+.samples span + span {margin-left:calc(var(--chip)*-.55)}
+.samples span:first-child {transform:rotate(-14deg)}
+.samples span:last-child {transform:rotate(12deg)}
+.samples img {object-fit:cover}
+.info {align-items:flex-start;gap:10px}
+.info h3 {font-size:clamp(27px,2.6vw,50px);letter-spacing:-.035em;margin:0;line-height:1.12}
+.info p {font-size:clamp(14px,1vw,18px);margin:7px 0 0;line-height:1.5}
+.arrow {
+  display:grid;
+  place-items:center;
+  width:clamp(40px,3.2vw,54px);
+  aspect-ratio:1;
+  flex:none;
+  border:1px solid var(--gold-edge);
+  border-radius:50%;
+  color:var(--gold-ink);
+}
+.arrow svg {width:20px}
+.card:focus-visible {outline:3px solid var(--gold-ink);outline-offset:6px}
+.card:is(:hover,:focus-visible) .arrow {background:var(--logo-gold);border-color:transparent;color:var(--navy)}
+.card:is(:hover,:focus-visible) h3 {color:var(--gold-ink)}
 @media(prefers-reduced-motion:no-preference){
-  .grid img,.grid svg {transition:transform .5s}
-  .grid a:is(:hover,:focus-visible) img {transform:scale(1.055)}
-  .grid a:is(:hover,:focus-visible) svg {transform:translate(2px,-2px)}
+  .photo img,.samples span {transition:transform .45s ease}
+  .card:is(:hover,:focus-visible) .photo img {transform:scale(1.045)}
+  .card:is(:hover,:focus-visible) .samples span:first-child {transform:rotate(-21deg)}
+  .card:is(:hover,:focus-visible) .samples span:last-child {transform:rotate(19deg)}
 }
 @media(max-width:760px){
   .range {display:flex;flex-direction:column}
   .top {display:contents}
-  .top h2 {margin-bottom:24px}
-  .top>a {order:2;align-self:center;margin-top:24px}
-  .grid {grid-template-columns:1fr}
-  .grid a {aspect-ratio:1.55;padding:20px}
-  .grid h3 {font-size:32px}
+  .top h2 {margin-bottom:26px}
+  .top>a {order:2;align-self:center;margin-top:32px}
+  .grid {grid-template-columns:1fr;gap:36px}
+  .card {--chip:clamp(48px,14vw,68px)}
+  .photo {aspect-ratio:1.3}
+  .samples {margin-bottom:18px}
+  .info h3 {font-size:32px}
+  .arrow {width:44px}
 }

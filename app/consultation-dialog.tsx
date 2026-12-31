@@ -16,8 +16,23 @@ export function ConsultationDialog() {
 
   useEffect(() => {
     const modal = dialog.current!;
+    const viewport = window.visualViewport;
+    function fitPhone() {
+      if (!viewport || !modal.open || window.innerWidth > 680) return;
+      modal.style.setProperty("--visible-height", viewport.height+"px");
+      modal.style.setProperty("--visible-top", viewport.offsetTop+"px");
+      const field = modal.querySelector("input:focus, select:focus");
+      field?.scrollIntoView({block:"nearest", behavior:"instant"});
+    }
     modal.showModal();
-    return () => modal.close();
+    fitPhone();
+    viewport?.addEventListener("resize", fitPhone);
+    viewport?.addEventListener("scroll", fitPhone);
+    return () => {
+      viewport?.removeEventListener("resize", fitPhone);
+      viewport?.removeEventListener("scroll", fitPhone);
+      modal.close();
+    };
   }, []);
 
   return (
