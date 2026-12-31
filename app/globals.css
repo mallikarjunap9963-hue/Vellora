@@ -44,9 +44,10 @@ a,button{cursor:pointer}
 
 section,footer{padding:7vw var(--pad)}
 #home{isolation:isolate;overflow:clip;position:relative;height:100vh;display:flex;flex-direction:column;padding-block:0;color:white;background:#222}
-.scene{z-index:-3;object-fit:cover;opacity:0}
+.scene{position:absolute;inset:0;z-index:-3;opacity:0}
+.scene img{object-fit:cover}
 .scene[aria-hidden=false]{z-index:-2;opacity:1}
-.scene:nth-child(2){object-position:center 40%}
+.scene:nth-child(2) img{object-position:center 40%}
 #home:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,12,20,.73),rgba(10,12,17,.56) 38%,transparent 77%),linear-gradient(#091222ce,transparent 32%,transparent 65%,#080b10bd)}
 header,nav,.brand,footer{display:flex;align-items:center}
 header,footer{justify-content:space-between}
@@ -141,7 +142,7 @@ nav > a:first-child:after{display:none}
 section{padding-block:65px}
 
 #home:before{background:linear-gradient(#091222cc,#0b0e1644 22%,#0b0e16ae 44%,#080a10de)}
-.scene{object-position:58% center}
+.scene img{object-position:58% center}
 
 .brand img{width:min(42vw,180px)}
 header .brand img{width:min(48vw,210px,calc(87vw - 160px))}
@@ -206,6 +207,16 @@ h1{font-size:min(10vw,11vh);margin-block:1.5vh}
   background:#09122299;
 }
 .hero-playback:hover{background:var(--gold);color:var(--navy)}
+@media(max-width:740px) and (orientation:portrait){
+  #home{height:100dvh}
+  #home:before{background:linear-gradient(#081122bc,transparent 24%,transparent 39%,#080e1bbd 62%,#070c16ef)}
+  #home .scene img{object-position:center}
+  #home .intro{margin:auto 0 0;padding:0 0 calc(76px + env(safe-area-inset-bottom))}
+  #home h1{font-size:min(11.7vw,6.2dvh);margin:1.6dvh 0}
+  #home .intro p{line-height:1.45}
+  #home .cta{margin-top:2.2dvh}
+  #home .hero-playback{bottom:calc(16px + env(safe-area-inset-bottom));right:68px}
+}
 @media(prefers-reduced-motion:no-preference){
   .scene{transition:opacity 0s .9s}
   .scene[aria-hidden=false]{transition:opacity .9s ease;animation:hero-zoom 6s ease-out both}

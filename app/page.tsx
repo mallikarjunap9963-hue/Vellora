@@ -128,9 +128,12 @@ function Hero() {
   return (
     <section id="home" aria-label="Vellora exterior collections" aria-roledescription="carousel">
       {slides.map(({ image, alt }, i) => (
-        <Image key={image} className="scene" src={image} fill unoptimized
-          loading="eager" fetchPriority={i === 0 ? "high" : "low"}
-          alt={alt} aria-hidden={i !== index} />
+        <picture key={image} className="scene" aria-hidden={i !== index}>
+          <source media="(max-width: 740px) and (orientation: portrait)"
+            srcSet={image.replace("/hero/", "/hero/mobile/")} />
+          <Image src={image} fill unoptimized
+            loading="eager" fetchPriority={i === 0 ? "high" : "low"} alt={alt} />
+        </picture>
       ))}
       <div className="intro" key={slide.image} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}>
         <small>{slide.label}</small>
