@@ -388,6 +388,7 @@ h1{font-size:min(10vw,11vh);margin-block:1.5vh}
 
 .catalog #products,.product-detail{padding-block:clamp(32px,4vw,84px);color:var(--navy)}
 .collection{margin-top:52px}
+.collection:first-child{margin-top:0}
 .collection h2{font-size:clamp(32px,3vw,54px)}
 .product-cards,.detail-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2vw}
 .product-sample{position:relative;overflow:hidden;border-radius:16px;background:#e9e5de;aspect-ratio:1.35}
@@ -400,7 +401,7 @@ h1{font-size:min(10vw,11vh);margin-block:1.5vh}
 .flutes{display:flex;background:#482811;height:100%;gap:6%;padding-inline:3%}
 .flutes span{flex:1;background:linear-gradient(90deg,#794322,#be8959 6%,#c7976b 91%,#845330 92%,#63391c);box-shadow:8px 0 9px #1d100da6}
 .illustration{position:absolute;bottom:14px;left:14px;background:var(--navy);color:white;font-size:12px;padding:6px 10px;border-radius:5px}
-.detail-layout{grid-template-columns:1fr 1fr;gap:6vw;align-items:start;margin-top:32px}
+.detail-layout{grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
 .detail-layout .product-sample{aspect-ratio:1;position:sticky;top:32px}
 .detail-layout dl{margin:22px 0;border-top:1px solid #ded8cc}
 .detail-layout dl div{display:grid;grid-template-columns:30% 1fr;padding:13px 0;border-bottom:1px solid #ded8cc}

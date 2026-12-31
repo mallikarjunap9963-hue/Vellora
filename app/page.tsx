@@ -136,7 +136,7 @@ function Hero() {
             return;
           }
         }
-      }, 6000);
+      }, 4000);
     }
     restart();
     modal?.addEventListener("close", restart);

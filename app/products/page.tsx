@@ -2,15 +2,15 @@ import Link from "next/link";
 import { Arrow, Contact, Header } from "../site";
 import { groups, productId, products } from "./catalog";
 import { Sample } from "./sample";
+import { CollectionBanner } from "./collection-banner";
 
 export const metadata = { title:"Exterior collection | Vellora" };
 
 export default function Products() {
   return <main id="top" className="catalog">
     <Header/>
+    <CollectionBanner/>
     <section id="products">
-      <small>Our products</small>
-      <h1>Exterior collection</h1>
       {groups.map(({heading}) => (
         <div id={productId(heading)} className="collection" key={heading}>
           <h2>{heading}</h2>
